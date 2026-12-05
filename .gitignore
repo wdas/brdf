@@ -17,3 +17,6 @@ src/brdf/debug
 /Makefile.main.pro
 /src/**/Makefile
 /.qmake.stash
+/bazel-*
+/MODULE.bazel.lock
+/user.bazelrc

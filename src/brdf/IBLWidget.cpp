@@ -55,7 +55,7 @@ infringement.
 #include <QString>
 #include <math.h>
 #include <stdlib.h>
-#include "ptex/Ptexture.h"
+#include <Ptexture.h>
 #include "IBLWidget.h"
 #include "SimpleModel.h"
 #include "DGLFrameBuffer.h"
@@ -323,7 +323,7 @@ void IBLWidget::resetComps()
 
 void IBLWidget::mousePressEvent( QMouseEvent* event )
 {
-    lastPos = event->pos();
+    lastPos = event->position().toPoint();
 }
 
 
@@ -334,8 +334,8 @@ void IBLWidget::mouseReleaseEvent ( QMouseEvent* )
 
 void IBLWidget::mouseMoveEvent( QMouseEvent* event )
 {
-    int dx = event->x() - lastPos.x();
-    int dy = event->y() - lastPos.y();
+    int dx = event->position().toPoint().x() - lastPos.x();
+    int dy = event->position().toPoint().y() - lastPos.y();
 
     // left mouse button adjusts the viewing dir (of either the object or the envmap)
     if (event->buttons() & Qt::LeftButton)
@@ -379,7 +379,7 @@ void IBLWidget::mouseMoveEvent( QMouseEvent* event )
     }
 
 
-    lastPos = event->pos();
+    lastPos = event->position().toPoint();
 }
 
 

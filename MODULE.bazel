@@ -1,0 +1,21 @@
+module(
+    name = "brdf",
+    version = "1.0.0",
+)
+
+bazel_dep(name = "glm", version = "1.0.3.bcr.1")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "ptex", version = "2.5.4")
+bazel_dep(name = "rules_cc", version = "0.2.28")
+bazel_dep(name = "rules_qt", version = "0.0.8")
+
+# rules_qt 0.0.8 is not yet available in the Bazel Central Registry
+archive_override(
+    module_name = "rules_qt",
+    integrity = "sha256-VvSZfy9VHbBefUDc2Rv2Ky+j43K3XoVgISbfP3c0ixY=",
+    strip_prefix = "rules_qt6-0.0.8",
+    urls = ["https://github.com/Vertexwahn/rules_qt6/releases/download/0.0.8/rules_qt6-0.0.8.tar.gz"],
+)
+
+qt = use_extension("@rules_qt//extension:qt.bzl", "fetch")
+qt.install(version = "6.12.1")

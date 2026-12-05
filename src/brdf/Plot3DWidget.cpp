@@ -375,13 +375,13 @@ void Plot3DWidget::paintGL()
 
 void Plot3DWidget::mousePressEvent(QMouseEvent *event)
 {
-    lastPos = event->pos();
+    lastPos = event->position().toPoint();
 }
 
 void Plot3DWidget::mouseMoveEvent(QMouseEvent *event)
 {
-    int dx = event->x() - lastPos.x();
-    int dy = event->y() - lastPos.y();
+    int dx = event->position().toPoint().x() - lastPos.x();
+    int dy = event->position().toPoint().y() - lastPos.y();
     
     // left mouse button adjusts the viewing dir
     if (event->buttons() & Qt::LeftButton)
@@ -408,7 +408,7 @@ void Plot3DWidget::mouseMoveEvent(QMouseEvent *event)
     }
     
     
-    lastPos = event->pos();
+    lastPos = event->position().toPoint();
     
     // redraw
     updateGL();

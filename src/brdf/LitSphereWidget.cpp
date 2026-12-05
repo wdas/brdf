@@ -226,8 +226,8 @@ void LitSphereWidget::mouseMoveEvent(QMouseEvent *event)
     if( !(event->buttons() & Qt::LeftButton) )
         return;
     
-    float mx = (float)event->x();
-    float my = (float)event->y();
+    float mx = (float)event->position().x();
+    float my = (float)event->position().y();
     float centerX = float(width()) * 0.5;
     float centerY = float(height()) * 0.5;
     float radius;

@@ -47,19 +47,18 @@ infringement.
 #define STD_STRING_TRIM_H
 
 #include <algorithm>
-#if defined(_MSC_VER)
-#include <functional>
-#endif
+#include <cctype>
+#include <string>
 
 // trim from start
 static inline std::string &trimFromLeft(std::string &s) {
-    s.erase(s.begin(), std::find_if(s.begin(), s.end(), std::not1(std::ptr_fun<int, int>(::isspace))));
+    s.erase(s.begin(), std::find_if(s.begin(), s.end(), [](unsigned char c) { return !std::isspace(c); }));
     return s;
 }
 
 // trim from end
 static inline std::string &trimFromRight(std::string &s) {
-    s.erase(std::find_if(s.rbegin(), s.rend(), std::not1(std::ptr_fun<int, int>(::isspace))).base(), s.end());
+    s.erase(std::find_if(s.rbegin(), s.rend(), [](unsigned char c) { return !std::isspace(c); }).base(), s.end());
     return s;
 }
 

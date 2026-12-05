@@ -45,8 +45,8 @@ infringement.
 
 #include <fstream>
 #include <QApplication>
-#include <QDesktopWidget>
 #include <QMessageBox>
+#include <QScreen>
 #include "MainWindow.h"
 #include "ParameterWindow.h"
 #include "Paths.h"
@@ -104,8 +104,7 @@ int main(int argc, char *argv[])
 
     
     // center the window in the middle of the default screen
-    QDesktopWidget desktopWidget;
-    QRect rect = desktopWidget.screenGeometry();
+    QRect rect = QGuiApplication::primaryScreen()->geometry();
     rect.adjust( 60, 60, -60, -60 );
 
     MainWindow main;

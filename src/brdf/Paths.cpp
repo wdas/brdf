@@ -45,26 +45,44 @@ infringement.
 
 #include "Paths.h"
 
+#include <cstdlib>
+
+
+// Root directory containing the data/, images/, probes/ and shaderTemplates/
+// subdirectories. Defaults to the current directory; can be overridden with the
+// BRDF_DATA_DIR environment variable (used e.g. by `bazel run`).
+static std::string getDataRootPath()
+{
+    const char* dataDir = std::getenv( "BRDF_DATA_DIR" );
+    if( !dataDir || !*dataDir )
+        return "./";
+
+    std::string root( dataDir );
+    if( root.back() != '/' && root.back() != '\\' )
+        root += '/';
+    return root;
+}
+
 
 std::string getImagesPath()
 {
-    return "./images/";
+    return getDataRootPath() + "images/";
 }
 
 
 std::string getShaderTemplatesPath()
 {
-    return "./shaderTemplates/";
+    return getDataRootPath() + "shaderTemplates/";
 }
 
 
 std::string getModelsPath()
 {
-    return "./data/";
+    return getDataRootPath() + "data/";
 }
 
 
 std::string getProbesPath()
 {
-    return "./probes/";
+    return getDataRootPath() + "probes/";
 }

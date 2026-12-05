@@ -1,0 +1,24 @@
+# Settings for the current platform are applied automatically (e.g. build:windows on Windows)
+common --enable_platform_specific_config
+
+# Linux (GCC or Clang)
+build:linux --cxxopt=-std=c++20
+
+# macOS (Apple Clang)
+build:macos --cxxopt=-std=c++20
+
+# Windows (Visual Studio 2022 or newer)
+build:windows --cxxopt=/std:c++20
+build:windows --cxxopt=/Zc:__cplusplus
+build:windows --host_cxxopt=/std:c++20
+build:windows --host_cxxopt=/Zc:__cplusplus
+build:windows --enable_runfiles # https://github.com/bazelbuild/bazel/issues/8843
+build:windows --copt=-DWIN32_LEAN_AND_MEAN
+build:windows --copt=-DNOGDI
+build:windows --copt=-DNOMINMAX
+build:windows --host_copt=-DWIN32_LEAN_AND_MEAN
+build:windows --host_copt=-DNOGDI
+build:windows --host_copt=-DNOMINMAX
+
+# Allow user-specific settings (e.g. caches) without modifying this file
+try-import %workspace%/user.bazelrc

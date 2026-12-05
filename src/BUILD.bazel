@@ -1,0 +1,11 @@
+filegroup(
+    name = "data",
+    srcs = glob([
+        "brdfs/**",
+        "data/**",
+        "images/**",
+        "probes/**",
+        "shaderTemplates/**",
+    ]),
+    visibility = ["//src/brdf:__pkg__"],
+)

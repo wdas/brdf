@@ -522,13 +522,13 @@ DGLShader* PlotCartesianWidget::updateShader( brdfPackage pkg )
 
 void PlotCartesianWidget::mousePressEvent(QMouseEvent *event)
 {
-    lastPos = event->pos();
+    lastPos = event->position().toPoint();
 }
 
 void PlotCartesianWidget::mouseMoveEvent(QMouseEvent *event)
 {
-    int dx = event->x() - lastPos.x();
-    int dy = event->y() - lastPos.y();
+    int dx = event->position().toPoint().x() - lastPos.x();
+    int dy = event->position().toPoint().y() - lastPos.y();
 
     // control+left adjusts the x-scale of the graph
     if( event->buttons() & Qt::LeftButton && event->modifiers() & Qt::ControlModifier )
@@ -580,7 +580,7 @@ void PlotCartesianWidget::mouseMoveEvent(QMouseEvent *event)
         updateProjectionMatrix();
     }
 
-    lastPos = event->pos();
+    lastPos = event->position().toPoint();
 
     // redraw
     updateGL();

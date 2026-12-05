@@ -1,5 +1,5 @@
 TEMPLATE = app
-CONFIG += qt5  #debug
+CONFIG += c++20  #debug
 
 isEmpty(prefix) {
 	prefix = $$system(pf-makevar --absolute root 2>/dev/null)
@@ -51,15 +51,13 @@ SOURCES = \
     Plot3DWidget.cpp \
     LitSphereWidget.cpp \
     SimpleModel.cpp \
-    Paths.cpp \
-    ptex/PtexReader.cpp \
-    ptex/PtexUtils.cpp \
-    ptex/PtexCache.cpp \
-    ptex/PtexHalf.cpp
+    Paths.cpp
 
 
 QT   += widgets opengl
-DEFINES += PTEX_STATIC NOMINMAX
+# GLM >= 0.9.9 no longer initializes vectors/matrices by default
+DEFINES += PTEX_STATIC NOMINMAX GLM_FORCE_CTOR_INIT
+LIBS += -lPtex
 
 macx {
     CONFIG -= app_bundle

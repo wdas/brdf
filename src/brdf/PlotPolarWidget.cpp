@@ -301,13 +301,13 @@ void PlotPolarWidget::paintGL()
 
 void PlotPolarWidget::mousePressEvent(QMouseEvent *event)
 {
-    lastPos = event->pos();
+    lastPos = event->position().toPoint();
 }
 
 void PlotPolarWidget::mouseMoveEvent(QMouseEvent *event)
 {
-    int dx = event->x() - lastPos.x();
-    int dy = event->y() - lastPos.y();
+    int dx = event->position().toPoint().x() - lastPos.x();
+    int dy = event->position().toPoint().y() - lastPos.y();
 
 	// left mouse button adjusts the viewing dir
 	if (event->buttons() & Qt::LeftButton)
@@ -332,7 +332,7 @@ void PlotPolarWidget::mouseMoveEvent(QMouseEvent *event)
     }
 
 
-    lastPos = event->pos();
+    lastPos = event->position().toPoint();
 
 	// redraw
 	updateGL();
